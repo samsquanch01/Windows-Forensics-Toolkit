@@ -1,0 +1,54 @@
+# Windows Forensics Toolkit
+
+A collection of PowerShell tools designed for **offline Windows analysis**, **DISM health validation**, and **boot‑readiness inspection**.  
+Built to run in **WinRE**, **WinPE**, or any forensic environment — including Termux + chroot workflows.
+
+---
+
+## 📦 Tools Included
+
+### 🔍 DISM Health Analysis
+**`src/DismHealth/Test-DISMHealth.ps1`**  
+Checks:
+
+- WinSxS integrity  
+- Servicing stack presence  
+- DISM core components  
+- CBS corruption indicators  
+- Manifest parse errors  
+- Pending operations  
+- OS identity (via SOFTWARE hive)  
+- Optional JSON/CSV export  
+- WinRE‑safe mode (no DISM.exe calls)
+
+**`src/DismHealth/DismHealthTools.ps1`**  
+Module‑style version exposing `Test-DISMHealth`.
+
+---
+
+### 🧰 Boot Readiness Scanner
+**`src/BootReadiness/Test-WindowsBootReadiness.ps1`**  
+Mounts and inspects all core registry hives:
+
+- SYSTEM  
+- SOFTWARE  
+- SAM  
+- SECURITY  
+- DEFAULT  
+
+Checks for:
+
+- ControlSet integrity  
+- Session Manager / SubSystems  
+- OS identity  
+- BCD presence and readability  
+- Boot‑critical registry structures  
+
+---
+
+## 🧪 Examples
+
+### Offline DISM health check
+```powershell
+.\src\DismHealth\Test-DISMHealth.ps1 -OfflineImage "D:\Mount\Win11"
+.\src\BootReadiness\Test-WindowsBootReadiness.ps1 -WindowsRoot "D:\"
